@@ -1,0 +1,26 @@
+name: DataDash Table QA
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  scrape-and-sum:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Playwright and browser deps
+        run: |
+          pip install playwright
+          playwright install --with-deps chromium
+
+      - name: Run QA scrape by 21f3003256@ds.study.iitm.ac.in
+        run: python scrape.py
